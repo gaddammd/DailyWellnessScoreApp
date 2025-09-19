@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DailyWellnessScoreApp.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="30">
+            <!-- App Title -->
+            <Label Text="Daily Wellness Score"
+               FontSize="32"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               TextColor="#333" />
+
+            <!-- Gender Selection -->
+            <Label Text="1. Select Your Gender"
+               FontSize="18"
+               FontAttributes="Bold" />
+            <Grid ColumnDefinitions="*,*" HorizontalOptions="Center">
+                <Border x:Name="MaleBorder" Stroke="#e0e0e0" StrokeThickness="3" StrokeShape="RoundRectangle 20" Padding="10">
+                    <Image x:Name="MaleImage" Source="male.png"
+                       WidthRequest="80" HeightRequest="80"
+                       Aspect="AspectFit" Margin="5">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnGenderSelected" CommandParameter="Male" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                </Border>
+                <Border x:Name="FemaleBorder" Grid.Column="1" Stroke="#e0e0e0" StrokeThickness="3" StrokeShape="RoundRectangle 20" Padding="10">
+                    <Image x:Name="FemaleImage" Source="female.png"
+                       WidthRequest="80" HeightRequest="80"
+                       Aspect="AspectFit" Margin="5">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnGenderSelected" CommandParameter="Female" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                </Border>
+            </Grid>
+
+            <!-- Sleep Hours Slider -->
+            <Label Text="2. Sleep Hours (last night)"
+               FontSize="18"
+               FontAttributes="Bold" />
+            <Grid ColumnDefinitions="*,Auto">
+                <Slider x:Name="SleepHoursSlider"
+                    Minimum="0" Maximum="12" Value="7"
+                    MinimumTrackColor="#007bff" MaximumTrackColor="#ccc"
+                    ThumbColor="#0056b3"
+                    ValueChanged="OnInputChanged" />
+                <Label x:Name="SleepHoursLabel" Grid.Column="1"
+                   Text="{Binding Source={x:Reference SleepHoursSlider}, Path=Value, StringFormat='{0:F1} h'}"
+                   VerticalOptions="Center" />
+            </Grid>
+
+            <!-- Stress Level Slider -->
+            <Label Text="3. Stress Level (0=calm, 10=stressed)"
+               FontSize="18"
+               FontAttributes="Bold" />
+            <Grid ColumnDefinitions="*,Auto">
+                <Slider x:Name="StressLevelSlider"
+                    Minimum="0" Maximum="10" Value="4"
+                    MinimumTrackColor="#dc3545" MaximumTrackColor="#ccc"
+                    ThumbColor="#a71d2a"
+                    ValueChanged="OnInputChanged" />
+                <Label x:Name="StressLevelLabel" Grid.Column="1"
+                   Text="{Binding Source={x:Reference StressLevelSlider}, Path=Value, StringFormat='{0:F0}'}"
+                   VerticalOptions="Center" />
+            </Grid>
+
+            <!-- Activity Minutes Slider -->
+            <Label Text="4. Activity Minutes (today)"
+               FontSize="18"
+               FontAttributes="Bold" />
+            <Grid ColumnDefinitions="*,Auto">
+                <Slider x:Name="ActivityMinutesSlider"
+                    Minimum="0" Maximum="120" Value="30"
+                    MinimumTrackColor="#28a745" MaximumTrackColor="#ccc"
+                    ThumbColor="#1e7e34"
+                    ValueChanged="OnInputChanged" />
+                <Label x:Name="ActivityMinutesLabel" Grid.Column="1"
+                   Text="{Binding Source={x:Reference ActivityMinutesSlider}, Path=Value, StringFormat='{0:F0} min'}"
+                   VerticalOptions="Center" />
+            </Grid>
+
+            <!-- Results Card -->
+            <Frame BackgroundColor="White" HasShadow="True" CornerRadius="15" Padding="20" Margin="0,20,0,0">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Your Daily Wellness Score"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="#444" />
+
+                    <Label x:Name="WellnessScoreLabel"
+                       Text="0"
+                       FontSize="72"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="#007bff" />
+
+                    <Label x:Name="StatusLabel"
+                       Text="Poor"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       TextColor="#dc3545" />
+
+                    <BoxView HeightRequest="1" Color="#e0e0e0" HorizontalOptions="Fill" />
+
+                    <Label x:Name="RecommendationsLabel"
+                       Text="Start by providing your details above to get a personalized recommendation."
+                       FontSize="16"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       LineHeight="1.5"
+                       TextColor="#666" />
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
